@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aben Barbershop</title>
+<meta name="claude:search" content="Aben Barbershop: Қаскелендегі барбершоптың сайты. Қызметтер мен бағаларды көруге, шеберлерді таңдауға және онлайн жазылуға болады. Қою көк және қызыл жолақты барбер бағанасы стилінде жасалған. Мекенжайы мен бағалары көрсетілген.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4F7; --surface:#FFFFFF; --text:#14233B; --muted:#55657C; --line:#D5DBE4;
+  --navy:#14233B; --red:#C8352E; --steel:#9DB0C7; --onnavy:#F2F4F7;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1A2D;--surface:#16263E;--text:#EEF2F7;--muted:#9DB0C7;--line:#2A3D59}
+}
+:root[data-theme="dark"]{--bg:#0E1A2D;--surface:#16263E;--text:#EEF2F7;--muted:#9DB0C7;--line:#2A3D59}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Roboto,system-ui,sans-serif}
+h1,h2,h3{font-family:Montserrat,Roboto,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{background:var(--navy);color:var(--onnavy);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 56px;gap:28px;align-items:stretch;padding-top:28px;padding-bottom:56px}
+.nav{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:40px}
+.logo{font:800 20px Montserrat,sans-serif;text-decoration:none}
+.nav a.btn-s{font-size:15px}
+.hero h1{font-size:clamp(38px,9vw,76px);font-weight:800;letter-spacing:-.02em}
+.hero p{max-width:34ch;color:var(--steel);font-size:19px;margin:20px 0 32px}
+.pole{border-radius:28px;min-height:260px;background:repeating-linear-gradient(-45deg,var(--red) 0 22px,#fff 22px 44px,#2F5FA8 44px 66px);box-shadow:inset 0 0 0 4px rgba(255,255,255,.12);animation:spin 1.6s ease-out 1}
+@keyframes spin{from{background-position:0 160px}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.pole{animation:none}}
+.btn{display:inline-block;background:var(--red);color:#fff;font:800 16px Montserrat,sans-serif;padding:15px 26px;border:0;border-radius:6px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#A92B25}
+.btn-s{color:var(--onnavy);text-decoration:underline;text-underline-offset:4px}
+
+.btn-wa{background:#128C4A}.btn-wa:hover{background:#0E7239}
+.btn-2gis{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--text)}.btn-2gis:hover{background:var(--surface)}
+.hero .btn,.links .btn{margin:0 10px 12px 0}
+.links{margin:32px 0 0}
+section{padding:64px 0}
+h2{font-size:clamp(28px,5vw,40px);margin-bottom:28px}
+
+/* services */
+.price{list-style:none;margin:0;padding:0;border-top:2px solid var(--text)}
+.price li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.price strong{font:800 19px Montserrat,sans-serif;display:block}
+.price span{color:var(--muted);font-size:15px}
+.price b{font:800 20px Montserrat,sans-serif;white-space:nowrap}
+
+/* masters */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.m{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+.av{width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--onnavy);display:grid;place-items:center;font:800 20px Montserrat,sans-serif;margin-bottom:14px}
+.m h3{font-size:20px;margin-bottom:4px}
+.m p{margin:0;color:var(--muted);font-size:15px}
+
+/* booking */
+.book{background:var(--navy);color:var(--onnavy)}
+.book h2{color:var(--onnavy)}
+form{display:grid;gap:16px;max-width:520px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px;color:var(--steel)}
+input,select{font:400 17px Roboto,sans-serif;padding:13px 14px;border-radius:6px;border:1px solid #3A4F6F;background:#0E1A2D;color:#fff;width:100%}
+.ok{display:none;max-width:520px;padding:20px;border-radius:8px;background:#fff;color:var(--navy);font-weight:500}
+.ok.show{display:block}
+
+/* contacts */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.info h3{font-size:18px;margin-bottom:8px}
+.info p{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+@media (max-width:520px){.hero .wrap{grid-template-columns:1fr 36px}.pole{border-radius:18px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="#top">Aben</a>
+      <a class="btn-s" href="#book">Жазылу</a>
+    </nav>
+    <div id="top">
+      <h1>Таза қырыну. Нақты стиль.</h1>
+      <p>Қаскелендегі барбершоп. Алдын ала жазылыңыз, кезекте тұрмаңыз.</p>
+      <a class="btn" href="#book">Уақыт таңдау</a>
+      <a class="btn btn-wa wa" href="https://wa.me/77054669814" target="_blank" rel="noopener">WhatsApp-пен жазылу</a>
+    </div>
+    <div class="pole" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main>
+  <section id="services">
+    <div class="wrap">
+      <h2>Қызметтер мен бағалар</h2>
+      <ul class="price">
+        <li><div><strong>Стрижка</strong></div><b>5 000 ₸</b></li>
+        <li><div><strong>Борода</strong></div><b>4 000 ₸</b></li>
+        <li><div><strong>Стрижка + Борода</strong></div><b>8 000 ₸</b></li>
+        <li><div><strong>Балалар стрижкасы</strong></div><b>5 000 ₸</b></li>
+        <li><div><strong>Укладка</strong></div><b>2 000 ₸</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="team" style="padding-top:0">
+    <div class="wrap">
+      <h2>Шеберлер</h2>
+      <div class="team">
+        <div class="m"><div class="av">А</div><h3>Айбат</h3><p>Мастер, Aben Barbershop</p></div>
+        <div class="m"><div class="av">Е</div><h3>Ескат</h3><p>Мастер, Aben Barbershop</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="book">
+    <div class="wrap">
+      <h2>Онлайн жазылу</h2>
+      <form id="f">
+        <label>Атыңыз<input name="n" required autocomplete="name"></label>
+        <label>Телефон<input name="p" type="tel" required autocomplete="tel" placeholder="+7 7XX XXX XX XX"></label>
+        <label>Қызмет
+          <select name="s">
+            <option>Стрижка</option>
+            <option>Борода</option>
+            <option>Стрижка + Борода</option>
+            <option>Балалар стрижкасы</option>
+            <option>Укладка</option>
+          </select>
+        </label>
+        <label>Шебер
+          <select name="m"><option>Кез келгені</option><option>Айбат</option><option>Ескат</option></select>
+        </label>
+        <label>Күні<input name="d" type="date" required></label>
+        <label>Сағат
+          <select name="t"><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option></select>
+        </label>
+        <button class="btn" type="submit">WhatsApp арқылы жазылу</button>
+      </form>
+      <div class="ok" id="ok" role="status"></div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <h2>Байланыс</h2>
+      <div class="info">
+        <div><h3>Мекенжай</h3><p>Қаскелен, Абылайхана 24в/2</p></div>
+        <div><h3>Жұмыс уақыты</h3><p>Күнде 10:00–20:00</p></div>
+        <div><h3>Телефон</h3><p><a href="tel:+77054669814">8 705 466 98 14</a></p></div>
+      </div>
+      <p class="links">
+        <a class="btn btn-wa wa" href="https://wa.me/77054669814" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-2gis" href="https://2gis.kz/almaty/geo/70000001081846310" target="_blank" rel="noopener">2GIS-те ашу</a>
+        <a class="btn btn-2gis" href="https://instagram.com/a.ben_barbershop" target="_blank" rel="noopener">Instagram</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Aben Barbershop</div></footer>
+
+<script>
+var wa='https://wa.me/77054669814?text='+encodeURIComponent('Сәлем! Aben Barbershop-қа жазылғым келеді.');
+document.querySelectorAll('.wa').forEach(function(a){a.href=wa});
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(e.target), ok=document.getElementById('ok');
+  var t=d.get('d').split('-').reverse().join('.')+', '+d.get('t');
+  var msg='Сәлем! Жазылғым келеді.\nАты: '+d.get('n')+'\nТелефон: '+d.get('p')+'\nҚызмет: '+d.get('s')+'\nМастер: '+d.get('m')+'\nКүні: '+t;
+  var url='https://wa.me/77054669814?text='+encodeURIComponent(msg);
+  ok.innerHTML='';
+  var p=document.createElement('p');p.style.margin='0 0 14px';
+  p.textContent='Рахмет, '+d.get('n')+'! Жазылуды аяқтау үшін хабарламаны WhatsApp-та жіберіңіз.';
+  var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.className='btn btn-wa';a.textContent='WhatsApp-та жіберу';
+  ok.appendChild(p);ok.appendChild(a);
+  ok.classList.add('show');
+  window.open(url,'_blank');
+  e.target.reset();
+  ok.scrollIntoView({block:'center'});
+});
+</script>
+</body>
+</html>
